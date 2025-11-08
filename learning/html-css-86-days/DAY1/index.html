@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Light Parallax Effects | Vanilla Javascript</title>
+    <link rel="stylesheet" type="text/css" href="style.css"> <!-- 将外部CSS文件链接到HTML页面，从而实现网页内容和样式的分离 -->
+</head>
+<body>
+    <!-- 视差滚动封面部分 -->
+    <section class="parallax-section">
+        <img src="images/bg.jpg" id="bg">
+        <img src="images/moon.png" id="moon">
+        <img src="images/mountain.png" id="mountain">
+        <img src="images/road.png" id="road">
+        <h2 id="text">Moon Light</h2>
+    </section>
+
+    <!-- 文字介绍 -->
+    <section class="content-section">
+        <div class="container">
+            <!-- 美文欣赏部分 -->
+            <div class="reading-section">
+                <h1 class="section-title">Poem Cards</h1>
+
+                <div class="poem-card">
+                    <p class="poem-text">"The moon was rising, large and bright in the twilight. The mountains stood away back, in a long, long line, dark and blue, with an edge of glittering snow. And the moon climbed, and the road ran on, small and white, into the sightless hollow of the distance."</p>
+                    <p class="author">— D.H. Lawrence</p>
+                </div>
+
+                <div class="poem-card">
+                    <p class="poem-text">"Slowly, silently, now the moon<br>Walks the night in her silver shoon;<br>This way, and that, she peers, and sees<br>Silver fruit upon silver trees...<br>Ere the moon begins to rise,<br>On the lonely road that runs into the skies."</p>
+                    <p class="author">— Walter de la Mare</p>
+                </div>
+
+                <div class="poem-card">
+                    <p class="poem-text">"The wan moon is setting beyond the white wave,<br>And Time is setting with me, O!"</p>
+                    <p class="author">— Robert Burns</p>
+                </div>
+            </div>
+            <!-- 关于我部分 -->
+            <div class="about-section">
+                <h1 class="section-title">About me</h1>
+                <div class="about-text">
+                    <p>I am Yu-noi. This is my first project finished on 2025/11/08.</p>
+                    <p class="highlight">So cooooool! 🌙</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 给窗口添加滚动事件监听器 -->
+    <script type="text/Javascript">
+        let bg = document.getElementById("bg");
+        let moon = document.getElementById("moon");
+        let mountain = document.getElementById("mountain");
+        let road = document.getElementById("road");
+        let text = document.getElementById("text");
+
+        // 给窗口添加滚动事件监听器
+        window.addEventListener('scroll', function(){
+            // 获取当前垂直滚动距离（从页面顶部滚动了多少像素）
+            const value = window.scrollY;
+            // 设置背景图片的top位置等于滚动距离 * 0.5，背景图片向下移动的速度与页面滚动速度相同
+            bg.style.top = value * 0.5 + 'px';
+            moon.style.left = -value * 0.5 + 'px';
+            mountain.style.top = -value * 0.15 + 'px';
+            road.style.top = value * 0.15 + 'px';
+            text.style.top = value * 1 + 'px';
+        })
+    </script>
+</body>
+</html>
